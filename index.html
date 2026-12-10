@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SET50 Peek — แอบดูราคาหุ้นไทยเรียลไทม์</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M5 22 L12 15 L17 18 L27 8' stroke='%2310b981' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Boss Key Decoy Screen (Press B or Esc) -->
+  <div id="decoyScreen" class="decoy-screen hidden" aria-hidden="true">
+    <div class="decoy-bar">
+      <span>📄 Project_Sync_Q4_Notes.md — Internal Workspace</span>
+      <button id="exitDecoyBtn" class="decoy-back-btn" title="กด Esc หรือ B เพื่อกลับ">กลับสู่หน้าหลัก (Esc)</button>
+    </div>
+    <div class="decoy-content">
+      <h2>สรุปรายงานความคืบหน้าโครงการ (Q4/2026)</h2>
+      <p class="decoy-meta">อัปเดตล่าสุด: วันนี้ • ผู้รับผิดชอบ: ทีมปฏิบัติการ</p>
+      <table class="decoy-table">
+        <thead>
+          <tr><th>รหัสงาน</th><th>รายละเอียดงาน</th><th>สถานะ</th><th>กำหนดส่ง</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OPS-104</td><td>ทบทวนเอกสารมาตรฐานการจัดซื้อประจำไตรมาส 4</td><td>กำลังดำเนินการ</td><td>11 ธ.ค. 2569</td></tr>
+          <tr><td>OPS-108</td><td>ตรวจสอบยอดคงเหลือคลังข้อมูลและสำรองไฟล์ระบบ</td><td>เรียบร้อย</td><td>12 ธ.ค. 2569</td></tr>
+          <tr><td>OPS-112</td><td>จัดทำสรุปงบประมาณเบื้องต้นสำหรับปีงบประมาณถัดไป</td><td>รอตรวจสอบ</td><td>18 ธ.ค. 2569</td></tr>
+          <tr><td>OPS-119</td><td>ประชุมประสานงานทีมพัฒนาและทดสอบระบบรายงาน</td><td>นัดหมายแล้ว</td><td>21 ธ.ค. 2569</td></tr>
+        </tbody>
+      </table>
+      <div class="decoy-note">
+        <strong>บันทึกเพิ่มเติม:</strong> กดปุ่ม <code>Esc</code> หรือ <code>B</code> เพื่อสลับหน้าจอกลับไปยังระบบติดตามข้อมูล
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-title">
+          <span class="pulse-dot" id="liveDot"></span>
+          <h1>SET50 Peek</h1>
+          <span class="subtitle">แอบดูราคา แนวโน้ม &amp; เหตุผลขึ้นลงแบบเรียลไทม์</span>
+        </div>
+        <div class="market-status-pill" id="marketStatusPill">
+          <span id="marketStatusText">กำลังโหลดสถานะตลาด...</span>
+          <span class="sep">•</span>
+          <span id="thaiClockText">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="indices-strip">
+        <div class="index-card" id="idxSetCard" data-symbol="SET" title="คลิกเพื่อดูกราฟและข่าวดัชนี SET">
+          <div class="idx-label">SET Index</div>
+          <div class="idx-val" id="idxSetPrice">--</div>
+          <div class="idx-chg" id="idxSetChg">--</div>
+        </div>
+        <div class="index-card" id="idxSet50Card" data-symbol="SET50" title="คลิกเพื่อดูกราฟและข่าวดัชนี SET50">
+          <div class="idx-label">SET50 Index</div>
+          <div class="idx-val" id="idxSet50Price">--</div>
+          <div class="idx-chg" id="idxSet50Chg">--</div>
+        </div>
+        <div class="breadth-card">
+          <div class="idx-label">ความกว้างตลาด (SET50)</div>
+          <div class="breadth-counts">
+            <span class="up" id="breadthUp">▲ 0</span>
+            <span class="flat" id="breadthFlat">• 0</span>
+            <span class="down" id="breadthDown">▼ 0</span>
+          </div>
+          <div class="breadth-bar">
+            <div class="b-up" id="breadthBarUp" style="width:33%"></div>
+            <div class="b-flat" id="breadthBarFlat" style="width:34%"></div>
+            <div class="b-down" id="breadthBarDown" style="width:33%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <div class="refresh-box">
+          <label for="refreshInterval">รีเฟรช:</label>
+          <select id="refreshInterval">
+            <option value="10">ทุก 10 วิ</option>
+            <option value="15" selected>ทุก 15 วิ</option>
+            <option value="30">ทุก 30 วิ</option>
+            <option value="60">ทุก 60 วิ</option>
+            <option value="0">หยุดชั่วคราว</option>
+          </select>
+          <span class="countdown" id="countdownText">15s</span>
+          <button id="refreshNowBtn" class="btn btn-icon" title="รีเฟรชข้อมูลทันที">↻</button>
+        </div>
+        <button id="stealthThemeBtn" class="btn btn-stealth" title="สลับโหมดพรางตา (โทนตารางงานเรียบๆ)">👁️ โหมดพรางตา</button>
+        <button id="bossKeyBtn" class="btn btn-boss" title="ซ่อนหน้าจอทันที (กดปุ่ม B หรือ Esc)">🛡️ ซ่อนจอ (B)</button>
+      </div>
+    </header>
+
+    <!-- View Tabs & Filters -->
+    <section class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="gainers">🚀 หุ้นบวกแรง</button>
+        <button class="tab" data-filter="reasons">💡 เหตุผลที่ขึ้นวันนี้</button>
+        <button class="tab" data-filter="volume">🔥 มูลค่าซื้อขายสูงสุด</button>
+        <button class="tab" data-filter="losers">📉 หุ้นลงแรง</button>
+        <button class="tab" data-filter="watchlist">⭐ ที่ติดตาม (<span id="watchCount">0</span>)</button>
+        <button class="tab" data-filter="all">📊 SET50 ทั้งหมด</button>
+      </div>
+
+      <div class="search-add-group">
+        <select id="sectorFilter" class="select-input" title="กรองตามกลุ่มอุตสาหกรรม">
+          <option value="ALL">ทุกกลุ่มอุตสาหกรรม</option>
+        </select>
+        <input id="searchInput" type="search" class="text-input" placeholder="ค้นหาหุ้น เช่น DELTA, AOT, ธนาคาร..." />
+        <div class="add-ticker-box">
+          <input id="customTickerInput" type="text" class="text-input short" placeholder="+ เพิ่มหุ้นไทย (เช่น HANA)" maxlength="12" />
+          <button id="addTickerBtn" class="btn btn-primary">เพิ่ม</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Gainers Reason Strip / Full Reasons Grid -->
+    <section id="reasonsPanel" class="reasons-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>💡 สรุปหุ้นที่ปรับขึ้นเด่น &amp; เหตุผลขับเคลื่อนล่าสุด</h2>
+          <p class="muted">ดึงข่าวการเงินภาษาไทยแบบเรียลไทม์ผสานสัญญาณเทคนิค (EMA20 / EMA50 / RSI / วอลุ่ม) ของหุ้นกลุ่มบวกแรง</p>
+        </div>
+        <button id="reloadReasonsBtn" class="btn btn-sm">อัปเดตข่าวเหตุผล</button>
+      </div>
+      <div id="reasonsGrid" class="reasons-grid">
+        <div class="empty-state">กำลังวิเคราะห์ข่าวและเหตุผลของหุ้นที่ขึ้นวันนี้...</div>
+      </div>
+    </section>
+
+    <!-- Main Split Workspace -->
+    <main id="mainWorkspace" class="workspace">
+      <!-- Left: Stock Table -->
+      <section class="table-section card">
+        <div class="table-meta">
+          <span id="tableSummaryText">กำลังโหลดข้อมูลหุ้น SET50...</span>
+          <span class="muted" id="lastUpdatedText">อัปเดตล่าสุด: --</span>
+        </div>
+        <div class="table-wrap">
+          <table class="stock-table" id="stockTable">
+            <thead>
+              <tr>
+                <th class="col-star" title="ปักหมุด">★</th>
+                <th data-sort="symbol" class="sortable">หุ้น</th>
+                <th data-sort="price" class="sortable num">ล่าสุด</th>
+                <th data-sort="changePct" class="sortable num active-sort">เปลี่ยนแปลง ▼</th>
+                <th class="num" title="แนวต้านอ้างอิงระยะสั้น (บาท)">เป้าขาย 1</th>
+                <th class="range-col">กรอบวัน (L–H)</th>
+                <th data-sort="valueTraded" class="sortable num">มูลค่า (ลบ.)</th>
+                <th data-sort="rsi" class="sortable num">RSI</th>
+                <th data-sort="recAll" class="sortable">แนวโน้ม</th>
+              </tr>
+            </thead>
+            <tbody id="stockTbody">
+              <tr><td colspan="9" class="loading-cell">กำลังดึงข้อมูลราคาหุ้นไทย SET50 แบบเรียลไทม์...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right: Live Trend & Reasons Inspector -->
+      <aside class="inspector-section card" id="inspectorPanel">
+        <div class="inspector-header">
+          <div>
+            <div class="insp-title-row">
+              <h2 id="inspSymbol">DELTA</h2>
+              <span class="badge" id="inspGroup">อิเล็กฯ</span>
+              <button id="inspStarBtn" class="star-btn" title="เพิ่ม/ลบจากรายการที่ติดตาม">☆</button>
+            </div>
+            <div class="insp-name" id="inspName">เดลต้า อีเลคโทรนิคส์</div>
+          </div>
+          <div class="insp-price-box">
+            <div class="insp-price" id="inspPrice">--</div>
+            <div class="insp-chg" id="inspChg">--</div>
+          </div>
+        </div>
+
+        <!-- Chart Timeframes & Canvas -->
+        <div class="chart-toolbar">
+          <div class="tf-buttons" id="tfButtons">
+            <button class="tf-btn active" data-range="1d" data-interval="5m">1 วัน (5m)</button>
+            <button class="tf-btn" data-range="5d" data-interval="15m">5 วัน (15m)</button>
+            <button class="tf-btn" data-range="1mo" data-interval="1h">1 เดือน (1H)</button>
+            <button class="tf-btn" data-range="3mo" data-interval="1d">3 เดือน (1D)</button>
+          </div>
+          <label class="chart-toggle-lbl" title="แสดงเส้นเป้าขายและแนวรับอ้างอิงบนกราฟ">
+            <input type="checkbox" id="showLevelsChk" checked /> เส้นรับ/ต้าน
+          </label>
+        </div>
+        <div class="chart-subbar">
+          <span class="chart-hover-info" id="chartHoverInfo">ชี้กราฟเพื่อดูราคาแต่ละช่วงเวลา</span>
+          <span class="chart-level-pills" id="chartLevelPills"></span>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="trendChart" width="600" height="220"></canvas>
+          <div id="chartOverlayMsg" class="chart-overlay hidden">กำลังโหลดกราฟ...</div>
+        </div>
+
+        <!-- Detailed Metrics Grid -->
+        <div class="metrics-grid" id="inspMetrics">
+          <div class="metric-item"><span class="m-lbl">เปิด / สูง / ต่ำ</span><span class="m-val" id="mOHL">--</span></div>
+          <div class="metric-item"><span class="m-lbl">สัญญาณรวม / ผันผวน (ATR)</span><span class="m-val" id="mSignal">--</span></div>
+          <div class="metric-item"><span class="m-lbl">เทรนด์ EMA 20 / 50 / 200</span><span class="m-val" id="mEma">--</span></div>
+          <div class="metric-item"><span class="m-lbl">RSI(14) &amp; MACD</span><span class="m-val" id="mRsiMacd">--</span></div>
+          <div class="metric-item"><span class="m-lbl">ผลตอบแทน 1W / 1M / YTD</span><span class="m-val" id="mPerfWM">--</span></div>
+          <div class="metric-item"><span class="m-lbl">P/E • P/BV • มูลค่า (B)</span><span class="m-val" id="mYtdCap">--</span></div>
+          <div class="metric-item span-3"><span class="m-lbl">ช่วงราคา 52 สัปดาห์ (Low – High) และตำแหน่งปัจจุบัน</span><span class="m-val" id="mRange52">--</span></div>
+        </div>
+
+        <!-- Trade Plan & Target Sell Price (Baht) -->
+        <div class="plan-box" id="planBox">
+          <div class="plan-head">
+            <div>
+              <h3>🎯 จุดพิจารณาขายทำกำไร &amp; แนวรับอ้างอิง (บาท)</h3>
+              <span class="muted">คำนวณจากแนวต้าน Pivot, Bollinger, High/Low และช่วงราคา ตลท. (SET Tick)</span>
+            </div>
+            <span class="rr-badge" id="planRR">R:R --</span>
+          </div>
+
+          <div class="cost-row">
+            <label for="costBasisInput">ต้นทุนของคุณ (บาท):</label>
+            <input id="costBasisInput" type="number" step="0.01" min="0" class="text-input cost-input" placeholder="ราคาตลาดปัจจุบัน" />
+            <button id="clearCostBtn" class="btn btn-sm">ใช้ราคาตลาด</button>
+            <span class="cost-pnl" id="costPnlText"></span>
+          </div>
+
+          <div class="plan-levels">
+            <div class="lvl-card tp1">
+              <div class="lvl-title">เป้าแบ่งขาย 1 (TP1)</div>
+              <div class="lvl-price" id="planTp1Price">--</div>
+              <div class="lvl-sub" id="planTp1Sub">--</div>
+            </div>
+            <div class="lvl-card tp2">
+              <div class="lvl-title">เป้าแบ่งขาย 2 (TP2)</div>
+              <div class="lvl-price" id="planTp2Price">--</div>
+              <div class="lvl-sub" id="planTp2Sub">--</div>
+            </div>
+            <div class="lvl-card s1">
+              <div class="lvl-title">แนวรับเฝ้าระวัง (S1)</div>
+              <div class="lvl-price" id="planS1Price">--</div>
+              <div class="lvl-sub" id="planS1Sub">--</div>
+            </div>
+            <div class="lvl-card stop">
+              <div class="lvl-title">จุดคุมเสี่ยง (Stop Ref)</div>
+              <div class="lvl-price" id="planStopPrice">--</div>
+              <div class="lvl-sub" id="planStopSub">--</div>
+            </div>
+          </div>
+
+          <div class="plan-detail" id="planDetailText">กำลังวิเคราะห์กรอบราคาอ้างอิง...</div>
+          <div class="plan-disclaimer">⚠️ กรอบราคาอ้างอิงทางเทคนิคเพื่อประกอบการวางแผน ไม่ใช่คำแนะนำการลงทุนหรือการันตีราคาในอนาคต</div>
+        </div>
+
+        <!-- Synthesized Driver / Why It Moved -->
+        <div class="driver-box" id="driverBox">
+          <div class="driver-head">
+            <h3>🔍 สรุปแนวโน้ม &amp; เหตุผลที่เคลื่อนไหว</h3>
+            <div class="driver-tags" id="driverTags"></div>
+          </div>
+          <p class="driver-summary" id="driverSummary">กำลังวิเคราะห์ปัจจัยราคาและข่าวล่าสุด...</p>
+        </div>
+
+        <!-- Live Thai News List -->
+        <div class="news-section">
+          <div class="news-head">
+            <h3>📰 ข่าวล่าสุดที่เกี่ยวข้อง</h3>
+            <span class="muted" id="newsCountLabel">--</span>
+          </div>
+          <ul class="news-list" id="newsList">
+            <li class="news-empty">กำลังดึงข่าวประกอบ...</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
