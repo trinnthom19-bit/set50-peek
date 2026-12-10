@@ -1,5 +1,100 @@
 (() => {
+  const SET50_META = {
+    ADVANC: { th: "แอดวานซ์ อินโฟร์ เซอร์วิส", group: "สื่อสาร" },
+    AOT: { th: "ท่าอากาศยานไทย", group: "ขนส่ง" },
+    AWC: { th: "แอสเสท เวิรด์ คอร์ป", group: "อสังหาฯ" },
+    BANPU: { th: "บ้านปู", group: "พลังงาน" },
+    BBL: { th: "ธนาคารกรุงเทพ", group: "ธนาคาร" },
+    BCP: { th: "บางจาก คอร์ปอเรชั่น", group: "พลังงาน" },
+    BDMS: { th: "กรุงเทพดุสิตเวชการ", group: "การแพทย์" },
+    BEM: { th: "ทางด่วนและรถไฟฟ้ากรุงเทพ", group: "ขนส่ง" },
+    BGRIM: { th: "บี.กริม เพาเวอร์", group: "พลังงาน" },
+    BH: { th: "โรงพยาบาลบำรุงราษฎร์", group: "การแพทย์" },
+    BJC: { th: "เบอร์ลี่ ยุคเกอร์", group: "พาณิชย์" },
+    CCET: { th: "แคล-คอมพ์ อีเล็คโทรนิคส์", group: "อิเล็กฯ" },
+    COM7: { th: "คอมเซเว่น", group: "พาณิชย์" },
+    CPALL: { th: "ซีพี ออลล์", group: "พาณิชย์" },
+    CPF: { th: "เจริญโภคภัณฑ์อาหาร", group: "อาหาร" },
+    CPN: { th: "เซ็นทรัลพัฒนา", group: "อสังหาฯ" },
+    CRC: { th: "เซ็นทรัล รีเทล", group: "พาณิชย์" },
+    DELTA: { th: "เดลต้า อีเลคโทรนิคส์", group: "อิเล็กฯ" },
+    EGCO: { th: "ผลิตไฟฟ้า (EGCO)", group: "พลังงาน" },
+    GPSC: { th: "โกลบอล เพาเวอร์ ซินเนอร์ยี่", group: "พลังงาน" },
+    GULF: { th: "กัลฟ์ ดีเวลลอปเมนท์", group: "พลังงาน" },
+    HMPRO: { th: "โฮม โปรดักส์ เซ็นเตอร์", group: "พาณิชย์" },
+    IVL: { th: "อินโดรามา เวนเจอร์ส", group: "ปิโตรเคมี" },
+    KBANK: { th: "ธนาคารกสิกรไทย", group: "ธนาคาร" },
+    KKP: { th: "ธนาคารเกียรตินาคินภัทร", group: "ธนาคาร" },
+    KTB: { th: "ธนาคารกรุงไทย", group: "ธนาคาร" },
+    KTC: { th: "บัตรกรุงไทย", group: "ไฟแนนซ์" },
+    LH: { th: "แลนด์ แอนด์ เฮ้าส์", group: "อสังหาฯ" },
+    MRDIYT: { th: "มิสเตอร์. ดี.ไอ.วาย. โฮลดิ้ง", group: "พาณิชย์" },
+    MTC: { th: "เมืองไทย แคปปิตอล", group: "ไฟแนนซ์" },
+    OR: { th: "ปตท. น้ำมันและการค้าปลีก", group: "พลังงาน" },
+    OSP: { th: "โอสถสภา", group: "อาหาร" },
+    PTT: { th: "ปตท.", group: "พลังงาน" },
+    PTTEP: { th: "ปตท. สำรวจและผลิตปิโตรเลียม", group: "พลังงาน" },
+    PTTGC: { th: "พีทีที โกลบอล เคมิคอล", group: "ปิโตรเคมี" },
+    RATCH: { th: "ราช กรุ๊ป", group: "พลังงาน" },
+    SCB: { th: "เอสซีบี เอกซ์", group: "ธนาคาร" },
+    SCC: { th: "ปูนซิเมนต์ไทย", group: "วัสดุก่อสร้าง" },
+    SCGP: { th: "เอสซีจี แพ็คเกจจิ้ง", group: "บรรจุภัณฑ์" },
+    TCAP: { th: "ทุนธนชาต", group: "ไฟแนนซ์" },
+    TFG: { th: "ไทยฟู้ดส์ กรุ๊ป", group: "อาหาร" },
+    THAI: { th: "การบินไทย", group: "ขนส่ง" },
+    TIDLOR: { th: "เงินติดล้อ", group: "ไฟแนนซ์" },
+    TISCO: { th: "ทิสโก้ไฟแนนเชียลกรุ๊ป", group: "ธนาคาร" },
+    TLI: { th: "ไทยประกันชีวิต", group: "ประกัน" },
+    TOP: { th: "ไทยออยล์", group: "พลังงาน" },
+    TRUE: { th: "ทรู คอร์ปอเรชั่น", group: "สื่อสาร" },
+    TTB: { th: "ธนาคารทหารไทยธนชาต", group: "ธนาคาร" },
+    TU: { th: "ไทยยูเนี่ยน กรุ๊ป", group: "อาหาร" },
+    WHA: { th: "ดับบลิวเอชเอ คอร์ปอเรชั่น", group: "อสังหาฯ" }
+  };
+
+  const SET_HOLIDAYS = {
+    "2026-01-01": "วันขึ้นปีใหม่",
+    "2026-03-03": "วันมาฆบูชา",
+    "2026-04-06": "วันจักรี",
+    "2026-04-13": "วันสงกรานต์",
+    "2026-04-14": "วันสงกรานต์",
+    "2026-04-15": "วันสงกรานต์",
+    "2026-05-01": "วันแรงงานแห่งชาติ",
+    "2026-05-04": "วันฉัตรมงคล",
+    "2026-06-01": "วันชดเชยวันวิสาขบูชา",
+    "2026-06-03": "วันเฉลิมพระชนมพรรษาพระราชินี",
+    "2026-07-28": "วันเฉลิมพระชนมพรรษา ร.10",
+    "2026-07-29": "วันอาสาฬหบูชา",
+    "2026-08-12": "วันแม่แห่งชาติ",
+    "2026-10-13": "วันนวมินทรมหาราช",
+    "2026-10-23": "วันปิยมหาราช",
+    "2026-12-07": "วันชดเชยวันพ่อแห่งชาติ / วันชาติ",
+    "2026-12-10": "วันรัฐธรรมนูญ",
+    "2026-12-16": "วันหยุดทำการเพิ่มเติมเป็นกรณีพิเศษ",
+    "2026-12-31": "วันสิ้นปี"
+  };
+
+  const TV_COLUMNS = [
+    "name", "description", "close", "change", "change_abs", "open", "high", "low",
+    "volume", "Value.Traded", "Perf.W", "Perf.1M", "Perf.3M", "Perf.YTD",
+    "RSI", "EMA20", "EMA50", "MACD.macd", "MACD.signal",
+    "Recommend.All", "Recommend.MA", "Recommend.Other", "market_cap_basic", "sector",
+    "EMA200", "ATR", "BB.upper", "BB.lower",
+    "Pivot.M.Classic.S1", "Pivot.M.Classic.R1", "Pivot.M.Classic.R2",
+    "High.1M", "Low.1M", "High.3M", "Low.3M",
+    "price_52_week_high", "price_52_week_low", "price_earnings_ttm", "price_book_fq"
+  ];
+
+  const isLocalOrNetlify =
+    location.hostname === "127.0.0.1" ||
+    location.hostname === "localhost" ||
+    location.hostname.endsWith(".netlify.app") ||
+    location.hostname.endsWith(".netlify.live");
+
   const state = {
+    useStaticMode: !isLocalOrNetlify,
+    extrasCache: null,
+    extrasPromise: null,
     stocks: [],
     indices: {},
     marketStatus: null,
@@ -184,11 +279,209 @@
     els.thaiClockText.textContent = th + " น.";
   }
 
+  function getBangkokParts(date = new Date()) {
+    const bkk = new Date(date.getTime() + 7 * 60 * 60 * 1000);
+    const yyyy = bkk.getUTCFullYear();
+    const mm = String(bkk.getUTCMonth() + 1).padStart(2, "0");
+    const dd = String(bkk.getUTCDate()).padStart(2, "0");
+    const hh = String(bkk.getUTCHours()).padStart(2, "0");
+    const min = String(bkk.getUTCMinutes()).padStart(2, "0");
+    const ss = String(bkk.getUTCSeconds()).padStart(2, "0");
+    return {
+      dateIso: `${yyyy}-${mm}-${dd}`,
+      fullIso: `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss}`,
+      fullSlash: `${dd}/${mm}/${yyyy} ${hh}:${min}:${ss}`,
+      dow: bkk.getUTCDay(),
+      hhmm: Number(hh) * 100 + Number(min)
+    };
+  }
+
+  function getSetMarketStatusClient() {
+    const now = getBangkokParts();
+    if (SET_HOLIDAYS[now.dateIso]) {
+      return { isOpen: false, state: "HOLIDAY", label: `ตลาดปิด (${SET_HOLIDAYS[now.dateIso]})`, thTime: now.fullSlash };
+    }
+    if (now.dow === 0 || now.dow === 6) {
+      return { isOpen: false, state: "WEEKEND", label: "ตลาดปิด (เสาร์-อาทิตย์)", thTime: now.fullSlash };
+    }
+    if (now.hhmm >= 930 && now.hhmm < 1000) return { isOpen: true, state: "PRE_OPEN_1", label: "Pre-Open เช้า (09:30-10:00)", thTime: now.fullSlash };
+    if (now.hhmm >= 1000 && now.hhmm < 1230) return { isOpen: true, state: "OPEN_1", label: "ตลาดเปิดทำการ รอบเช้า", thTime: now.fullSlash };
+    if (now.hhmm >= 1230 && now.hhmm < 1330) return { isOpen: false, state: "LUNCH", label: "พักเที่ยง (12:30-14:00)", thTime: now.fullSlash };
+    if (now.hhmm >= 1330 && now.hhmm < 1400) return { isOpen: true, state: "PRE_OPEN_2", label: "Pre-Open บ่าย (13:30-14:00)", thTime: now.fullSlash };
+    if (now.hhmm >= 1400 && now.hhmm < 1630) return { isOpen: true, state: "OPEN_2", label: "ตลาดเปิดทำการ รอบบ่าย", thTime: now.fullSlash };
+    if (now.hhmm >= 1630 && now.hhmm < 1700) return { isOpen: true, state: "PRE_CLOSE", label: "Pre-Close / Off-Hour", thTime: now.fullSlash };
+    return { isOpen: false, state: "CLOSED", label: "ตลาดปิดทำการ", thTime: now.fullSlash };
+  }
+
+  function getSetTickSize(p) {
+    if (p < 2) return 0.01;
+    if (p < 5) return 0.02;
+    if (p < 10) return 0.05;
+    if (p < 25) return 0.1;
+    if (p < 100) return 0.25;
+    if (p < 200) return 0.5;
+    if (p < 400) return 1.0;
+    return 2.0;
+  }
+
+  function snapSetPrice(p, isIdx) {
+    if (!Number.isFinite(p) || p <= 0) return 0;
+    if (isIdx) return Math.round(p * 100) / 100;
+    const tick = getSetTickSize(p);
+    return Number((Math.round(p / tick) * tick).toFixed(tick < 1 ? 2 : 0));
+  }
+
+  function buildTradePlanClient(sym, price, atr, ema20, ema50, ema200, bbU, bbL, pS1, pR1, pR2, h1M, l1M, h3M, _l3M, h52) {
+    if (price === null || price === undefined || price <= 0) return null;
+    const p = Number(price);
+    const isIdx = sym === "SET" || sym === "SET50";
+    const a = atr && atr > 0 ? Number(atr) : p * 0.025;
+    const r2 = n => Math.round(n * 100) / 100;
+
+    const resList = [];
+    const addRes = (val, label) => {
+      if (val !== null && val !== undefined && Number(val) > p * 1.005) {
+        const sp = snapSetPrice(Number(val), isIdx);
+        if (sp > p) resList.push({ price: sp, label });
+      }
+    };
+    addRes(bbU, "กรอบบน Bollinger");
+    addRes(h1M, "High รอบ 1 เดือน");
+    addRes(ema200, "เส้น EMA200");
+    addRes(pR1, "แนวต้าน Pivot R1");
+    addRes(h3M, "High รอบ 3 เดือน");
+    addRes(pR2, "แนวต้าน Pivot R2");
+    addRes(h52, "High 52 สัปดาห์");
+    resList.sort((x, y) => x.price - y.price);
+
+    let tp1 = resList.find(c => c.price >= p * 1.012);
+    if (!tp1) tp1 = { price: snapSetPrice(p + Math.max(a * 1.5, p * 0.04), isIdx), label: "ส่วนขยายความผันผวน (1.5×ATR)" };
+
+    let tp2 = resList.find(c => c.price >= tp1.price * 1.025);
+    if (!tp2) tp2 = { price: snapSetPrice(Math.max(tp1.price * 1.05, p + a * 3.0), isIdx), label: "ส่วนขยายแนวโน้ม (3×ATR)" };
+
+    const lastRes = resList[resList.length - 1];
+    const majorRes = lastRes && lastRes.price > tp2.price ? lastRes : tp2;
+
+    const supList = [];
+    const addSup = (val, label) => {
+      if (val !== null && val !== undefined && Number(val) > 0 && Number(val) < p * 0.995) {
+        const sp = snapSetPrice(Number(val), isIdx);
+        if (sp < p && sp > 0) supList.push({ price: sp, label });
+      }
+    };
+    addSup(ema20, "เส้นค่าเฉลี่ย EMA20");
+    addSup(ema50, "เส้นค่าเฉลี่ย EMA50");
+    addSup(bbL, "กรอบล่าง Bollinger");
+    addSup(l1M, "Low รอบ 1 เดือน");
+    addSup(pS1, "แนวรับ Pivot S1");
+    addSup(ema200, "แนวรับใหญ่ EMA200");
+    supList.sort((x, y) => y.price - x.price);
+
+    const s1Min = p - Math.max(a * 2.5, p * 0.08);
+    const s1Max = p * 0.988;
+    let s1 = supList.find(c => c.price <= s1Max && c.price >= s1Min);
+    if (!s1) s1 = { price: snapSetPrice(Math.max(0.01, p - Math.max(a * 1.3, p * 0.03)), isIdx), label: "แนวรับระยะสั้น (1.3×ATR)" };
+
+    const stopMin = p * 0.85;
+    const stopMax = s1.price * 0.98;
+    let stopRef = supList.find(c => c.price <= stopMax && c.price >= stopMin);
+    if (!stopRef) stopRef = { price: snapSetPrice(Math.max(p * 0.91, s1.price - Math.max(a * 1.2, p * 0.03)), isIdx), label: "จุดคุมความเสี่ยง (2.5×ATR)" };
+
+    const risk1 = Math.max(0.0001, p - s1.price);
+    return {
+      tp1Price: tp1.price, tp1Label: tp1.label, tp1Pct: r2(((tp1.price - p) / p) * 100),
+      tp2Price: tp2.price, tp2Label: tp2.label, tp2Pct: r2(((tp2.price - p) / p) * 100),
+      majorPrice: majorRes.price, majorLabel: majorRes.label,
+      s1Price: s1.price, s1Label: s1.label, s1Pct: r2(((s1.price - p) / p) * 100),
+      stopPrice: stopRef.price, stopLabel: stopRef.label, stopPct: r2(((stopRef.price - p) / p) * 100),
+      rr1: r2((tp1.price - p) / risk1), rr2: r2((tp2.price - p) / risk1)
+    };
+  }
+
+  async function loadStaticExtras() {
+    if (state.extrasCache) return state.extrasCache;
+    if (!state.extrasPromise) {
+      state.extrasPromise = fetch("./data/extras.json")
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+          state.extrasCache = d;
+          return d;
+        })
+        .catch(() => null);
+    }
+    return state.extrasPromise;
+  }
+
+  async function fetchMarketClientSide() {
+    const extraSet = new Set();
+    for (const raw of state.customSymbols) {
+      const u = String(raw || "").replace(/[^A-Za-z0-9\-]/g, "").toUpperCase();
+      if (u && !SET50_META[u] && u !== "SET" && u !== "SET50") extraSet.add(u);
+    }
+    const tickers = [
+      "SET:SET", "SET:SET50",
+      ...Object.keys(SET50_META).map(s => `SET:${s}`),
+      ...Array.from(extraSet).map(s => `SET:${s}`)
+    ];
+    const resp = await fetch("https://scanner.tradingview.com/thailand/scan", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ symbols: { tickers }, columns: TV_COLUMNS })
+    });
+    if (!resp.ok) throw new Error(`TradingView HTTP ${resp.status}`);
+    const tv = await resp.json();
+    const indices = {};
+    const stocks = [];
+
+    for (const row of tv.data || []) {
+      const d = row.d;
+      const sym = String(d[0] || "");
+      const meta = SET50_META[sym];
+      const item = {
+        symbol: sym,
+        nameEn: String(d[1] || ""),
+        nameTh: meta ? meta.th : String(d[1] || ""),
+        groupTh: meta ? meta.group : String(d[23] || ""),
+        isSet50: Boolean(meta),
+        price: d[2], changePct: d[3], changeAbs: d[4], open: d[5], high: d[6], low: d[7],
+        volume: d[8], valueTraded: d[9], perfW: d[10], perf1M: d[11], perf3M: d[12], perfYTD: d[13],
+        rsi: d[14], ema20: d[15], ema50: d[16], macd: d[17], macdSignal: d[18],
+        recAll: d[19], recMA: d[20], recOther: d[21], marketCap: d[22], sector: String(d[23] || ""),
+        ema200: d[24], atr: d[25], bbUpper: d[26], bbLower: d[27],
+        pivotS1: d[28], pivotR1: d[29], pivotR2: d[30],
+        high1M: d[31], low1M: d[32], high3M: d[33], low3M: d[34],
+        high52W: d[35], low52W: d[36], pe: d[37], pbv: d[38],
+        tradePlan: buildTradePlanClient(sym, d[2], d[25], d[15], d[16], d[24], d[26], d[27], d[28], d[29], d[30], d[31], d[32], d[33], d[34], d[35])
+      };
+      if (sym === "SET" || sym === "SET50") indices[sym] = item;
+      else stocks.push(item);
+    }
+
+    return {
+      ok: true,
+      fetchedAt: getBangkokParts().fullIso + " (Live)",
+      marketStatus: getSetMarketStatusClient(),
+      indices,
+      stocks
+    };
+  }
+
   async function fetchMarket() {
     try {
-      const extra = state.customSymbols.join(",");
-      const res = await fetch(`/api/market?extra=${encodeURIComponent(extra)}`);
-      const data = await res.json();
+      let data;
+      if (!state.useStaticMode) {
+        const extra = state.customSymbols.join(",");
+        const res = await fetch(`./api/market?extra=${encodeURIComponent(extra)}`);
+        if (!res.ok && res.status === 404) {
+          state.useStaticMode = true;
+          data = await fetchMarketClientSide();
+        } else {
+          data = await res.json();
+        }
+      } else {
+        data = await fetchMarketClientSide();
+      }
       if (!data.ok) throw new Error(data.error || "API error");
 
       state.stocks = data.stocks || [];
@@ -512,8 +805,32 @@
     els.chartOverlayMsg.textContent = "กำลังโหลดกราฟ...";
     els.chartOverlayMsg.classList.remove("hidden");
     try {
-      const res = await fetch(`/api/chart?symbol=${encodeURIComponent(sym)}&range=${state.chartRange}&interval=${state.chartInterval}`);
-      const data = await res.json();
+      let data;
+      if (state.useStaticMode) {
+        const extras = await loadStaticExtras();
+        const entry = extras && extras.charts && extras.charts[sym];
+        const rangeData = entry && entry[state.chartRange];
+        if (!rangeData || !Array.isArray(rangeData.pts) || rangeData.pts.length < 2) {
+          const tvUrl = `https://www.tradingview.com/chart/?symbol=SET%3A${encodeURIComponent(sym)}`;
+          state.chartData = null;
+          const ctx = els.trendChart.getContext("2d");
+          ctx.clearRect(0, 0, els.trendChart.width, els.trendChart.height);
+          els.chartOverlayMsg.innerHTML = `กราฟย้อนหลังของ ${escHtml(sym)} ดูสดได้ที่ <a href="${tvUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);margin-left:4px;">TradingView ↗</a>`;
+          els.chartOverlayMsg.classList.remove("hidden");
+          return;
+        }
+        data = {
+          ok: true,
+          symbol: sym,
+          range: state.chartRange,
+          prevClose: rangeData.prev,
+          lastTrade: extras.syncedAt || "--",
+          points: rangeData.pts.map(([label, c, v]) => ({ label, c, v }))
+        };
+      } else {
+        const res = await fetch(`./api/chart?symbol=${encodeURIComponent(sym)}&range=${state.chartRange}&interval=${state.chartInterval}`);
+        data = await res.json();
+      }
       const pts = Array.isArray(data.points) ? data.points : [];
       if (!data.ok || pts.length === 0) {
         throw new Error(data.error || "ไม่มีข้อมูลกราฟ");
@@ -755,8 +1072,14 @@
     els.newsList.innerHTML = '<li class="news-empty">กำลังดึงข่าวล่าสุด...</li>';
 
     try {
-      const res = await fetch(`/api/news?symbol=${encodeURIComponent(sym)}`);
-      const data = await res.json();
+      let data;
+      if (state.useStaticMode) {
+        const extras = await loadStaticExtras();
+        data = (extras && extras.news && extras.news[sym]) || { ok: true, symbol: sym, posCount: 0, negCount: 0, topTags: [], items: [] };
+      } else {
+        const res = await fetch(`./api/news?symbol=${encodeURIComponent(sym)}`);
+        data = await res.json();
+      }
       state.newsCache[sym] = data;
 
       const symObj = findSymbolObj(sym);
@@ -766,7 +1089,8 @@
       const items = Array.isArray(data.items) ? data.items : [];
       els.newsCountLabel.textContent = `${items.length} ข่าวล่าสุด`;
       if (items.length === 0) {
-        els.newsList.innerHTML = '<li class="news-empty">ไม่พบข่าวล่าสุดของหุ้นตัวนี้</li>';
+        const gUrl = `https://news.google.com/search?q=${encodeURIComponent("หุ้น " + sym)}&hl=th&gl=TH&ceid=TH%3Ath`;
+        els.newsList.innerHTML = `<li class="news-empty">ยังไม่มีข่าวที่แคชไว้สำหรับตัวนี้ • <a href="${gUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">ค้นหาข่าว ${escHtml(sym)} บน Google News ↗</a></li>`;
         return;
       }
 
@@ -800,10 +1124,19 @@
 
     els.reasonsGrid.innerHTML = '<div class="empty-state">กำลังสรุปเหตุผลของหุ้นบวกแรง ' + gainers.length + ' อันดับแรก...</div>';
     try {
-      const syms = gainers.map(g => g.symbol).join(",");
-      const res = await fetch(`/api/movers-reasons?symbols=${encodeURIComponent(syms)}`);
-      const data = await res.json();
-      const reasons = data.reasons || {};
+      let reasons = {};
+      if (state.useStaticMode) {
+        const extras = await loadStaticExtras();
+        const allNews = (extras && extras.news) || {};
+        for (const g of gainers) {
+          reasons[g.symbol] = allNews[g.symbol] || { ok: true, symbol: g.symbol, items: [], topTags: [] };
+        }
+      } else {
+        const syms = gainers.map(g => g.symbol).join(",");
+        const res = await fetch(`./api/movers-reasons?symbols=${encodeURIComponent(syms)}`);
+        const data = await res.json();
+        reasons = data.reasons || {};
+      }
 
       els.reasonsGrid.innerHTML = gainers.map(g => {
         const nd = reasons[g.symbol] || {};
